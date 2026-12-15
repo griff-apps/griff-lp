@@ -107,6 +107,33 @@ section h2.sec{font-size:22px;line-height:1.5;margin:0 0 18px;padding-left:12px;
 .hidden{display:none}
 .course-note{font-size:14px;color:var(--sub);margin:14px 0 0}
 
+/*SD*/
+#shindan{scroll-margin-top:64px}
+.sd-lead{margin:0 0 14px;font-size:15px}
+.sd{background:var(--g-pale);border-radius:12px;padding:16px;min-height:300px}
+.sd-bar{height:6px;background:#fff;border-radius:3px;overflow:hidden;margin:0 0 14px}
+.sd-bar span{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.sd-q{font-weight:bold;font-size:18px;line-height:1.5;margin:0 0 12px}
+.sd-n{font-size:13px;color:var(--g-dark);font-weight:bold;margin:0 0 2px}
+.sd-opts{display:grid;gap:8px}
+.sd-opts button{font:inherit;font-size:16px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;color:var(--ink);line-height:1.45}
+.sd-opts button:active{border-color:var(--g);background:#f4fbf9}
+.sd-back{font:inherit;font-size:14px;background:none;border:0;color:var(--sub);margin-top:12px;padding:4px 0;cursor:pointer;text-decoration:underline}
+.sd-start{display:flex;width:100%;font:inherit;font-weight:bold;font-size:17px;align-items:center;justify-content:center;min-height:56px;border:0;border-radius:10px;background:var(--g);color:#fff;cursor:pointer}
+.sd-res .who{font-size:14px;color:var(--g-dark);font-weight:bold;margin:0}
+.sd-res h3{font-size:22px;margin:2px 0 10px;line-height:1.4}
+.sd-res img{border-radius:8px;width:100%;height:150px;object-fit:cover;margin:0 0 12px}
+.sd-res ul{margin:0 0 12px;padding-left:1.2em;font-size:15px}
+.sd-price{background:#fff;border-radius:8px;padding:10px 12px;font-size:14px;margin:0 0 14px}
+.sd-price b{display:block;font-size:13px;color:var(--sub);font-weight:normal}
+.sd-2nd{font-size:14px;margin:12px 0 0;color:var(--sub)}
+.sd-2nd b{color:var(--ink)}
+.all{margin-top:18px}
+.all summary{cursor:pointer;font-weight:bold;color:var(--g-dark);padding:8px 0}
+.all .course{margin-top:10px}
+.sd-link{display:block;text-align:center;margin:12px 0 0;font-weight:bold;color:var(--g-dark);font-size:15px}
+/*/SD*/
+
 /* 流れ */
 .flow{list-style:none;padding:0;margin:0;counter-reset:f}
 .flow li{position:relative;padding:0 0 22px 52px;counter-increment:f}
@@ -204,6 +231,7 @@ footer a{color:var(--sub)}
         <a class="btn btn-line" href="https://lin.ee/rLH9w1hZ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 4 3.5 7.3 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6.1C21.5 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg><span>LINEで相談する<small>文字で気軽にどうぞ</small></span></a>
         <a class="btn btn-form" href="https://www.griff.co.jp/information/index04.html">無料体験・説明会を申し込む</a>
       </div>
+      <a class="sd-link" href="#shindan">30秒でわかる 合う教室診断 →</a>
     </div>
   </div>
 </div>
@@ -235,44 +263,31 @@ footer a{color:var(--sub)}
   </div>
 </section>
 
-<section class="white" id="course">
+<!--SHINDAN-->
+<section class="white" id="shindan">
   <div class="wrap">
-    <h2 class="sec">お子さんに合う学び方を選べます</h2>
-    <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="false" data-t="sho">小学生</button>
-      <button role="tab" aria-selected="true" data-t="chu">中学生</button>
-      <button role="tab" aria-selected="false" data-t="ko">高校生</button>
+    <h2 class="sec">30秒でわかる、合う教室診断</h2>
+    <p class="sd-lead">いくつかの質問に答えると、グリフの7つの教室から、お子さんに合いそうな所をお伝えします。</p>
+    <div class="sd" id="sd">
+      <div class="sd-bar"><span id="sdBar"></span></div>
+      <div id="sdBody"></div>
     </div>
-    <div class="course">
-      <div class="card" data-g="chu">
-        <img src="img/leo.jpg" alt="集団授業の教室" loading="lazy" width="800" height="520">
-        <div class="body"><h3>レオ（集団授業）</h3><p class="who">中1〜中3</p>
-          <p>1クラス20人までの授業です。同じ目標の仲間がいるから、本気になれます。</p></div>
+    <details class="all">
+      <summary>すべての教室を見る</summary>
+      <div class="course">
+        <div class="card"><img src="img/leo.jpg" alt="集団授業の教室" loading="lazy" width="800" height="520"><div class="body"><h3>レオ（集団授業）</h3><p class="who">小4〜中3</p><p>1クラス20人までの授業です。同じ目標の仲間がいるから、本気になれます。</p></div></div>
+        <div class="card"><img src="img/agate.jpg" alt="先生がそばについて教える個別指導" loading="lazy" width="800" height="533"><div class="body"><h3>アゲート（個別指導）</h3><p class="who">小1〜高3</p><p>先生1人に生徒2人まで。学校の進み具合や苦手に合わせて、「わからない」をその場で解消します。</p></div></div>
+        <div class="card"><img src="img/genesis.jpg" alt="落ち着いた教室での個別指導" loading="lazy" width="800" height="533"><div class="body"><h3>ジェネシス（学習管理型の個別）</h3><p class="who">小学生〜高校生</p><p>何を・いつまでに・どれだけやるか。お子さんに合った学習計画を一緒に考えます。</p></div></div>
+        <div class="card"><img src="img/red.jpg" alt="タブレットで学習する生徒と先生" loading="lazy" width="597" height="800"><div class="body"><h3>RED（AIタブレット学習）</h3><p class="who">小2〜中3</p><p>AIタブレットで、自分のペースで進めます。先生もそばで見ています。</p></div></div>
+        <div class="card"><img src="img/toshin.jpg" alt="ブースで映像授業を受ける高校生" loading="lazy" width="597" height="800"><div class="body"><h3>東進衛星予備校 沼田校</h3><p class="who">中3〜高3</p><p>映像授業を自分の予定に合わせて受け、担任との面談で計画と進み具合を確かめます。</p></div></div>
+        <div class="card"><img src="img/eagle.jpg" alt="外国人講師との英会話レッスン" loading="lazy" width="800" height="533"><div class="body"><h3>イーグル（英会話）</h3><p class="who">幼児〜大人</p><p>講師は全員ネイティブ。週1回、毎週話す場があるから、英語が口から出るようになります。</p></div></div>
+        <div class="card"><img src="img/kids.jpg" alt="学童の様子" loading="lazy" width="589" height="491"><div class="body"><h3>キッズアフタースクール（学童）</h3><p class="who">小1〜小6</p><p>英語に力を入れた、学習塾がつくった学童です。宿題を見て、毎日外国人の先生と英会話をします。</p></div></div>
       </div>
-      <div class="card" data-g="sho chu ko">
-        <img src="img/agate.jpg" alt="先生がそばについて教える個別指導" loading="lazy" width="800" height="533">
-        <div class="body"><h3>アゲート（個別指導）</h3><p class="who">小1〜高3</p>
-          <p>先生1人に生徒2人まで。学校の進み具合や苦手に合わせて、「わからない」をその場で解消します。</p></div>
-      </div>
-      <div class="card" data-g="sho chu ko">
-        <img src="img/genesis.jpg" alt="落ち着いた教室での個別指導" loading="lazy" width="800" height="533">
-        <div class="body"><h3>ジェネシス（学習管理型の個別）</h3><p class="who">小学生〜高校生</p>
-          <p>何を・いつまでに・どれだけやるか。お子さんに合った学習計画を一緒に考えます。</p></div>
-      </div>
-      <div class="card" data-g="sho chu">
-        <img src="img/red.jpg" alt="タブレットで学習する生徒と先生" loading="lazy" width="597" height="800">
-        <div class="body"><h3>RED（AIタブレット学習）</h3><p class="who">小2〜中3</p>
-          <p>AIタブレットで、自分のペースで進めます。先生もそばで見ています。</p></div>
-      </div>
-      <div class="card" data-g="ko">
-        <img src="img/toshin.jpg" alt="ブースで映像授業を受ける高校生" loading="lazy" width="597" height="800">
-        <div class="body"><h3>東進衛星予備校 沼田校</h3><p class="who">高校生（中3から受講可）</p>
-          <p>映像授業を自分の予定に合わせて受け、担任との面談で計画と進み具合を確かめます。大学受験まで伴走します。</p></div>
-      </div>
-    </div>
-    <p class="course-note">合わなければ、途中で別のコースへ移ることもできます。どれがいいか迷ったら、そのまま相談してください。</p>
+    </details>
+    <p class="course-note">合わなければ、途中で別のコースへ移ることもできます。</p>
   </div>
 </section>
+<!--/SHINDAN-->
 
 <section>
   <div class="wrap">
@@ -344,15 +359,126 @@ footer a{color:var(--sub)}
 <script>
 // 季節のお知らせは期限を過ぎたら隠す
 (function(){var s=document.getElementById('season');if(s&&new Date()>new Date(s.dataset.until+'T23:59:59+09:00'))s.style.display='none';})();
-// 学年の切り替え
+// 合う教室診断（SD）
 (function(){
-  var tabs=document.querySelectorAll('.tabs button'),cards=document.querySelectorAll('.card');
-  function show(t){
-    tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
-    cards.forEach(function(c){c.classList.toggle('hidden',c.dataset.g.split(' ').indexOf(t)<0)});
-  }
-  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t)})});
-  var q=new URLSearchParams(location.search).get('g');show(q==='sho'||q==='ko'?q:'chu');
+var LINE_ID="@pzi3281p";
+var D={
+ leo:{n:"レオ（集団授業）",img:"leo.jpg",g:["s46","c12","c3"],p:"1クラス20人までの集団授業。同じ目標の仲間と、本気で上を目指せます。"},
+ agate:{n:"アゲート（個別指導）",img:"agate.jpg",g:["s13","s46","c12","c3","k"],p:"先生1人に生徒2人まで。苦手な所を、その場でわかるまで教えます。"},
+ genesis:{n:"ジェネシス（学習管理型の個別）",img:"genesis.jpg",g:["s13","s46","c12","c3","k"],p:"何を・いつまでに・どれだけやるか。学習計画から一緒に立てて進めます。"},
+ red:{n:"RED（AIタブレット学習）",img:"red.jpg",g:["s13","s46","c12","c3"],p:"AIタブレットで、自分のペースでどんどん進められます。"},
+ toshin:{n:"東進衛星予備校 沼田校",img:"toshin.jpg",g:["c3","k"],p:"映像授業と担任との面談で、大学受験まで計画的に進めます。"},
+ eagle:{n:"イーグル（英会話）",img:"eagle.jpg",g:["y","s13","s46","c12","c3","k"],p:"講師は全員ネイティブ。週1回、英語で話す場をつくります。"},
+ kids:{n:"キッズアフタースクール（学童）",img:"kids.jpg",g:["s13","s46"],p:"英語に力を入れた学童。宿題を見て、毎日外国人の先生と英会話をします。"}
+};
+// 料金（出どころ：HP・各パンフ。12/15時点。食い違いがある物は「面談でご案内」）
+var PRICE={
+ leo:{s46:"面談でご案内",c12:"月謝 中1 23,100円〜／中2 24,200円〜",c3:"月謝 中3 25,300円〜",add:"入塾金 22,000円"},
+ agate:{s13:"週1コマ 14,630円",s46:"週1コマ 14,630円",c12:"週1コマ 15,730円",c3:"週1コマ 15,730円",k:"週1コマ 16,830円",add:"入塾金 22,000円・設備費 22,000円（年1回）"},
+ genesis:{},
+ red:{s13:"週1 小2〜4 4,450円",s46:"週1 小5・6 7,800円",c12:"週1 中1・2 9,900円",c3:"週1 中3 11,800円",add:"入塾金 12,100円・諸経費 月2,650円"},
+ toshin:{},
+ eagle:{y:"幼児 8,580円",s13:"小学生 11,880円",s46:"小学生 11,880円",c12:"中高生 14,630円",c3:"中高生 14,630円",k:"中高生 14,630円",add:"入会金 22,000円"},
+ kids:{}
+};
+var GRADE=[["y","年少〜年長（幼児）"],["s13","小学1〜3年生"],["s46","小学4〜6年生"],["c12","中学1・2年生"],["c3","中学3年生"],["k","高校生"]];
+var Q={
+ goal:{q:"いちばんの目的は？",o:[
+  ["学校の成績・テストの点を上げたい",{agate:2,leo:1,genesis:1,red:1},"study"],
+  ["受験で志望校に合格したい",{leo:2,toshin:2,genesis:1},"study"],
+  ["まずは勉強する習慣をつけたい",{genesis:2,red:2},"study"],
+  ["英語・英会話に力を入れたい",{eagle:2,kids:1},"eng"],
+  ["放課後、安心してあずけられる所がほしい",{kids:3},"care"]]},
+ trouble:{q:"勉強でいちばん困っていることは？",o:[
+  ["何から手をつければいいか分からない",{red:2,genesis:1}],
+  ["集中が続かない・サボりがち",{genesis:2}],
+  ["特定の教科がとにかく苦手",{agate:2}],
+  ["もっと上のレベルを目指したい",{toshin:2,leo:2}]]},
+ self:{q:"ひとりで勉強を進められるタイプ？",o:[
+  ["自分でどんどん進められる",{toshin:2,red:1}],
+  ["時々サボってしまう",{genesis:2}],
+  ["誰かがそばにいないと進まない",{agate:2,red:1}]]},
+ style:{q:"どんな教わり方が合いそう？",o:[
+  ["マンツーマンに近い形で、じっくり教わりたい",{agate:2}],
+  ["同じ目標の仲間と、授業で競い合いたい",{leo:3,toshin:1}],
+  ["自分のペースで教材を進めたい",{red:2,toshin:1}],
+  ["学習計画から一緒に考えてほしい",{genesis:2}]]},
+ freq:{q:"週に何回くらい通えそう？",o:[
+  ["週2〜3回は通える",{agate:1,toshin:1,leo:1}],
+  ["週1回が限界",{genesis:1,red:1}],
+  ["まだ分からない",{}]]},
+ eng:{q:"英語で、どうなってほしい？",o:[
+  ["外国人の先生と話せるようになってほしい",{eagle:2}],
+  ["英検に合格してほしい",{eagle:1,kids:1}],
+  ["毎日、英語にふれる時間をつくりたい",{kids:2}]]},
+ when:{q:"通い方の希望は？",o:[
+  ["習い事として、週1回くらい",{eagle:3}],
+  ["放課後は毎日あずけたい（学童）",{kids:3}]]},
+ care:{q:"学童で大事にしたいことは？",o:[
+  ["宿題をその日のうちに終わらせてほしい",{kids:2}],
+  ["英語にも力を入れてほしい",{kids:2,eagle:1}],
+  ["勉強の習慣をつけてほしい",{kids:2,genesis:1}]]}
+};
+var FLOW={study:["trouble","self","style","freq"],eng:["eng","when"],care:["care"]};
+var body=document.getElementById("sdBody"),bar=document.getElementById("sdBar");
+var st;
+function ev(n){if(window.clarity)clarity("event",n)}
+function reset(){st={grade:null,steps:[],ans:[]};}
+function plan(){
+  var f=["goal"];var g=st.ans[1];
+  if(g!==undefined&&st.grade!=="y"){f=f.concat(FLOW[Q.goal.o[g][2]]);}
+  if(st.grade==="y")f=["eng"];// 幼児は英会話だけ
+  if(st.grade==="k"||st.grade==="c12"||st.grade==="c3"){if(f[1]==="eng")f=["goal","eng"];}
+  return f;
+}
+function esc(t){return t.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function start(){
+  body.innerHTML='<p class="sd-q">お子さんの学年は？</p><div class="sd-opts">'+GRADE.map(function(g,i){return '<button data-i="'+i+'">'+g[1]+'</button>'}).join("")+'</div>';
+  bar.style.width="8%";
+  body.querySelectorAll("button").forEach(function(b){b.onclick=function(){st.grade=GRADE[b.dataset.i][0];st.ans=[GRADE[b.dataset.i][0]];ev("診断_開始");ask();}});
+}
+function ask(){
+  var f=plan(),k=st.ans.length-1;
+  if(k>=f.length)return result();
+  var q=Q[f[k]],opts=q.o;
+  if(f[k]==="goal"&&st.grade==="k")opts=opts.filter(function(o){return o[2]!=="care"});
+  if(f[k]==="goal"&&(st.grade==="c12"||st.grade==="c3"))opts=opts.filter(function(o){return o[2]!=="care"});
+  if(f[k]==="when"&&!(st.grade==="s13"||st.grade==="s46"))opts=opts.filter(function(o){return o[1].kids===undefined});
+  bar.style.width=Math.round(15+75*k/Math.max(f.length,1))+"%";
+  body.innerHTML='<p class="sd-n">質問 '+(k+2)+'</p><p class="sd-q">'+q.q+'</p><div class="sd-opts">'+opts.map(function(o){return '<button data-i="'+q.o.indexOf(o)+'">'+o[0]+'</button>'}).join("")+'</div><button class="sd-back">ひとつ戻る</button>';
+  body.querySelectorAll(".sd-opts button").forEach(function(b){b.onclick=function(){st.ans.push(+b.dataset.i);ask();}});
+  body.querySelector(".sd-back").onclick=function(){st.ans.pop();if(st.ans.length===0){reset();start();}else ask();};
+}
+function result(){
+  var f=plan(),sc={},why=[];
+  Object.keys(D).forEach(function(d){sc[d]=0});
+  f.forEach(function(qk,i){var o=Q[qk].o[st.ans[i+1]];if(!o)return;why.push(o[0]);Object.keys(o[1]).forEach(function(d){sc[d]+=o[1][d]})});
+  var ok=Object.keys(D).filter(function(d){return D[d].g.indexOf(st.grade)>=0});
+  var order=["leo","agate","toshin","genesis","red","eagle","kids"];
+  ok.sort(function(a,b){return (sc[b]-sc[a])||(order.indexOf(a)-order.indexOf(b))});
+  var top=ok[0],sec=ok[1]&&sc[ok[1]]>0?ok[1]:null,d=D[top];
+  var pr=PRICE[top]||{},pline=pr[st.grade]||"面談でご案内します";
+  var gname=GRADE.filter(function(g){return g[0]===st.grade})[0][1];
+  var msg="【合う教室診断】"+gname+"・結果「"+d.n+"」でした。くわしく話を聞きたいです。";
+  var lineUrl="https://line.me/R/oaMessage/"+LINE_ID+"/?"+encodeURIComponent(msg);
+  bar.style.width="100%";
+  body.innerHTML='<div class="sd-res"><p class="who">お子さんに合いそうなのは</p><h3>'+d.n+'</h3><img src="img/'+d.img+'" alt="">'
+   +'<p style="margin:0 0 8px">'+d.p+'</p><p style="font-size:13px;color:var(--sub);margin:0 0 2px">選んだ答え</p><ul>'+why.map(function(w){return '<li>「'+esc(w)+'」</li>'}).join("")+'</ul>'
+   +'<div class="sd-price"><b>料金のめやす（'+gname+'・月額）</b>'+pline+(pr.add&&pr[st.grade]?'<br><span style="font-size:13px;color:var(--sub)">'+pr.add+'</span>':'')+'</div>'
+   +'<div class="cta"><a class="btn btn-line" data-sd="LINE" href="'+lineUrl+'">この結果をLINEで送って相談</a>'
+   +'<a class="btn btn-tel" data-sd="電話" href="tel:0278241519">電話で相談する（0278-24-1519）</a>'
+   +'<a class="btn btn-form" data-sd="体験申込" href="https://www.griff.co.jp/information/index04.html">無料体験を申し込む</a></div>'
+   +(sec?'<p class="sd-2nd">ほかに合いそうなのは <b>'+D[sec].n+'</b></p>':'')
+   +'<button class="sd-back">もう一度やる</button></div>';
+  ev("診断_完了");ev("診断_結果_"+d.n.replace(/（.*$/,""));
+  if(window.clarity)clarity("set","shindan",d.n);
+  body.querySelectorAll("[data-sd]").forEach(function(a){a.addEventListener("click",function(){ev("診断から_"+a.dataset.sd)})});
+  body.querySelector(".sd-back").onclick=function(){reset();start();};
+  document.getElementById("shindan").scrollIntoView({behavior:"smooth"});
+}
+reset();
+body.innerHTML='<button class="sd-start">診断をはじめる（30秒）</button>';
+body.querySelector(".sd-start").onclick=function(){start()};
 })();
 // 分析（Clarity）：ボタンが押された数と、どこから来たか
 (function(){
