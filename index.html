@@ -371,15 +371,15 @@ var D={
  eagle:{n:"イーグル（英会話）",img:"eagle.jpg",g:["y","s13","s46","c12","c3","k"],p:"講師は全員ネイティブ。週1回、英語で話す場をつくります。"},
  kids:{n:"キッズアフタースクール（学童）",img:"kids.jpg",g:["s13","s46"],p:"英語に力を入れた学童。宿題を見て、毎日外国人の先生と英会話をします。"}
 };
-// 料金（出どころ：HP・各パンフ。12/15時点。食い違いがある物は「面談でご案内」）
+// 料金（出どころ：HP・各パンフ。12/15時点。キッズ・ジェネシスはHP、東進は出さない＝竹澤さん12/15）
 var PRICE={
  leo:{s46:"面談でご案内",c12:"月謝 中1 23,100円〜／中2 24,200円〜",c3:"月謝 中3 25,300円〜",add:"入塾金 22,000円"},
  agate:{s13:"週1コマ 14,630円",s46:"週1コマ 14,630円",c12:"週1コマ 15,730円",c3:"週1コマ 15,730円",k:"週1コマ 16,830円",add:"入塾金 22,000円・設備費 22,000円（年1回）"},
- genesis:{},
+ genesis:{c12:"中学生 週1 7,940円〜（週4 25,600円）",c3:"中3 週1 9,040円〜",k:"高1・2 週1 10,040円〜／高3 アドバンス 私立大 50,000円・国公立大 70,000円",add:"入塾金 22,000円・設備費 22,000円・学習進捗管理費 2,750円〜"},
  red:{s13:"週1 小2〜4 4,450円",s46:"週1 小5・6 7,800円",c12:"週1 中1・2 9,900円",c3:"週1 中3 11,800円",add:"入塾金 12,100円・諸経費 月2,650円"},
- toshin:{},
+ toshin:null,
  eagle:{y:"幼児 8,580円",s13:"小学生 11,880円",s46:"小学生 11,880円",c12:"中高生 14,630円",c3:"中高生 14,630円",k:"中高生 14,630円",add:"入会金 22,000円"},
- kids:{}
+ kids:{s13:"週1日 13,200円／週2日 20,920円／週3日 24,240円／週5日 27,500円",s46:"週1日 13,200円／週2日 20,920円／週3日 24,240円／週5日 27,500円",add:"入会金 22,000円（グリフに通っている人は免除）"}
 };
 var GRADE=[["y","年少〜年長（幼児）"],["s13","小学1〜3年生"],["s46","小学4〜6年生"],["c12","中学1・2年生"],["c3","中学3年生"],["k","高校生"]];
 var Q={
@@ -464,7 +464,7 @@ function result(){
   bar.style.width="100%";
   body.innerHTML='<div class="sd-res"><p class="who">お子さんに合いそうなのは</p><h3>'+d.n+'</h3><img src="img/'+d.img+'" alt="">'
    +'<p style="margin:0 0 8px">'+d.p+'</p><p style="font-size:13px;color:var(--sub);margin:0 0 2px">選んだ答え</p><ul>'+why.map(function(w){return '<li>「'+esc(w)+'」</li>'}).join("")+'</ul>'
-   +'<div class="sd-price"><b>料金のめやす（'+gname+'・月額）</b>'+pline+(pr.add&&pr[st.grade]?'<br><span style="font-size:13px;color:var(--sub)">'+pr.add+'</span>':'')+'</div>'
+   +(PRICE[top]===null?'':'<div class="sd-price"><b>料金のめやす（'+gname+'・月額）</b>'+pline+(pr.add&&pr[st.grade]?'<br><span style="font-size:13px;color:var(--sub)">'+pr.add+'</span>':'')+'</div>')
    +'<div class="cta"><a class="btn btn-line" data-sd="LINE" href="'+lineUrl+'">この結果をLINEで送って相談</a>'
    +'<a class="btn btn-tel" data-sd="電話" href="tel:0278241519">電話で相談する（0278-24-1519）</a>'
    +'<a class="btn btn-form" data-sd="体験申込" href="https://www.griff.co.jp/information/index04.html">無料体験を申し込む</a></div>'
