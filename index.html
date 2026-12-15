@@ -9,6 +9,12 @@
 <meta property="og:description" content="小学生から高校生まで。集団も個別も選べます。無料体験・説明会は随時。">
 <meta property="og:image" content="https://griff-apps.github.io/griff-lp/img/hero.jpg">
 <meta property="og:type" content="website">
+<script>
+// インスタ・Facebook広告から来た人には、冬期講習を最初の画面に出す（期限まで）
+(function(){var q=new URLSearchParams(location.search),s=(q.get("utm_source")||"").toLowerCase();
+var ad=/^(ig|instagram|fb|facebook|an|msg)$/.test(s)||!!q.get("fbclid")||/Instagram|FBAN|FBAV/.test(navigator.userAgent);
+if(ad&&new Date()<=new Date("2027-01-10T23:59:59+09:00"))document.documentElement.classList.add("ad");})();
+</script>
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <style>
@@ -35,14 +41,24 @@ header img{height:36px;width:auto}
 .h-tel small{font-size:11px;color:var(--sub)}
 
 /* 最初の画面 */
-.hero{background:#fff;padding:22px 0 26px}
+.hero{background:#fff;padding:14px 0 22px}
 .hero .place{display:inline-block;font-size:13px;font-weight:bold;color:var(--g-dark);
   background:var(--g-pale);padding:2px 10px;border-radius:4px;margin:0 0 10px}
-.hero h1{font-size:27px;line-height:1.45;margin:0 0 12px;letter-spacing:.01em}
+.hero h1{font-size:26px;line-height:1.42;margin:0 0 10px;letter-spacing:.01em}
 .hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,#ffe3a6 62%)}
-.hero p.lead{margin:0 0 18px;color:var(--sub);font-size:15px}
+.hero p.lead{margin:0 0 14px;color:var(--sub);font-size:14.5px;line-height:1.7}
 .hero .pic{border-radius:10px;overflow:hidden;margin:0 0 16px}
-.hero .pic img{width:100%;height:190px;object-fit:cover;object-position:center 30%}
+.hero .pic img{width:100%;height:130px;object-fit:cover;object-position:center 35%}
+.ad .hero .pic img{height:110px}
+
+.for-ad{display:none}
+.ad .for-ad{display:block}
+.ad .for-all{display:none}
+.ad .season{display:none!important}
+.ad-points{margin:0 0 16px;padding:0;list-style:none}
+.ad-points li{padding-left:1.4em;position:relative;font-size:15px}
+.ad-points li::before{content:"";position:absolute;left:.2em;top:.62em;width:.55em;height:.55em;border-radius:50%;background:var(--g)}
+.h-logo{display:block}
 
 /* ボタン */
 .cta{display:grid;gap:10px}
@@ -164,7 +180,7 @@ footer a{color:var(--sub)}
 
 <header>
   <div class="wrap">
-    <img src="img/logo.png" alt="GRIFF 株式会社グリフエデュケーション" width="80" height="36">
+    <a class="h-logo" href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false"><img src="img/logo.png" alt="GRIFF 株式会社グリフエデュケーション" width="80" height="36"></a>
     <a class="h-tel" href="tel:0278241519"><b>0278-24-1519</b><small>受付 14:00〜22:00（日 13:00〜21:00）</small></a>
   </div>
 </header>
@@ -173,9 +189,16 @@ footer a{color:var(--sub)}
   <div class="wrap">
     <div class="pic"><img src="img/hero.jpg" alt="先生と答案を見ながら話す中学生たち" width="799" height="503"></div>
     <div>
+      <div class="for-all">
       <p class="place">群馬県沼田市の学習塾</p>
       <h1>成績のこと、受験のこと。<br><em>まずは相談してください。</em></h1>
       <p class="lead">小学生から高校生まで。集団授業・個別指導・映像授業から、お子さんに合う学び方を一緒に選びます。無料体験・説明会は随時受け付けています。</p>
+      </div>
+      <div class="for-ad">
+      <p class="place">中学3年生・沼田の学習塾グリフ</p>
+      <h1>冬期講習、<br><em>12月25日から。</em></h1>
+      <ul class="ad-points"><li>集団授業でも、個別指導でも受けられます</li><li>今からでも申し込めます</li><li>無料体験・説明会も随時</li></ul>
+      </div>
       <div class="cta">
         <a class="btn btn-tel" href="tel:0278241519"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>電話で相談する<small>0278-24-1519</small></span></a>
         <a class="btn btn-line" href="https://lin.ee/rLH9w1hZ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 4 3.5 7.3 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6.1C21.5 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg><span>LINEで相談する<small>文字で気軽にどうぞ</small></span></a>
@@ -337,6 +360,7 @@ footer a{color:var(--sub)}
   var q=new URLSearchParams(location.search);
   clarity("set","from",q.get("utm_source")||(document.referrer?new URL(document.referrer).hostname:"direct"));
   if(q.get("utm_campaign"))clarity("set","campaign",q.get("utm_campaign"));
+  clarity("set","first_view",document.documentElement.classList.contains("ad")?"冬期講習":"通常");
   document.addEventListener("click",function(e){
     var a=e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";
     var where=a.closest(".fixbar")?"下の帯":a.closest(".hero")?"最初の画面":a.closest(".season")?"冬期講習の帯":a.closest(".last")?"一番下":"途中";
