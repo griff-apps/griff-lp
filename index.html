@@ -422,7 +422,11 @@ var Q={
 var FLOW={study:["trouble","self","style","freq"],eng:["eng","when"],care:["care"]};
 var body=document.getElementById("sdBody"),bar=document.getElementById("sdBar");
 var st;
-function ev(n){if(window.clarity)clarity("event",n)}
+var LOG_URL="https://script.google.com/macros/s/AKfycbxVvBlALfJyCP5t1F1QiOder-nSW4lVO74cjuxKn4gdHLLKPRmePgR_uuPc3yUzz_A0/exec",SID=Math.random().toString(36).slice(2,10);
+function srcOf(){var q=new URLSearchParams(location.search);return q.get("utm_source")||(document.referrer?(function(){try{return new URL(document.referrer).hostname}catch(e){return ""}})():"direct")}
+function ev(n,res){if(window.clarity)clarity("event",n);
+  try{var f=new FormData();f.append("ev",n);f.append("grade",(st&&st.grade)||"");f.append("res",res||"");f.append("src",srcOf());f.append("sid",SID);
+   if(!(navigator.sendBeacon&&navigator.sendBeacon(LOG_URL,f)))fetch(LOG_URL,{method:"POST",body:f,mode:"no-cors",keepalive:true});}catch(e){}}
 function reset(){st={grade:null,steps:[],ans:[]};}
 function plan(){
   var f=["goal"];var g=st.ans[1];
@@ -470,9 +474,9 @@ function result(){
    +'<a class="btn btn-form" data-sd="体験申込" href="https://www.griff.co.jp/information/index04.html">無料体験を申し込む</a></div>'
    +(sec?'<p class="sd-2nd">ほかに合いそうなのは <b>'+D[sec].n+'</b></p>':'')
    +'<button class="sd-back">もう一度やる</button></div>';
-  ev("診断_完了");ev("診断_結果_"+d.n.replace(/（.*$/,""));
+  ev("診断_完了",d.n);
   if(window.clarity)clarity("set","shindan",d.n);
-  body.querySelectorAll("[data-sd]").forEach(function(a){a.addEventListener("click",function(){ev("診断から_"+a.dataset.sd)})});
+  body.querySelectorAll("[data-sd]").forEach(function(a){a.addEventListener("click",function(){ev("診断から_"+a.dataset.sd,d.n)})});
   body.querySelector(".sd-back").onclick=function(){reset();start();};
   document.getElementById("shindan").scrollIntoView({behavior:"smooth"});
 }
