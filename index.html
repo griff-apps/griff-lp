@@ -152,6 +152,13 @@ footer a{color:var(--sub)}
   .fixbar{max-width:560px;margin:0 auto;border:1px solid var(--line);border-radius:12px 12px 0 0}
 }
 </style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zteau5getn");
+</script>
 </head>
 <body>
 
@@ -323,6 +330,20 @@ footer a{color:var(--sub)}
   }
   tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t)})});
   var q=new URLSearchParams(location.search).get('g');show(q==='sho'||q==='ko'?q:'chu');
+})();
+// 分析（Clarity）：ボタンが押された数と、どこから来たか
+(function(){
+  if(!window.clarity)return;
+  var q=new URLSearchParams(location.search);
+  clarity("set","from",q.get("utm_source")||(document.referrer?new URL(document.referrer).hostname:"direct"));
+  if(q.get("utm_campaign"))clarity("set","campaign",q.get("utm_campaign"));
+  document.addEventListener("click",function(e){
+    var a=e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";
+    var where=a.closest(".fixbar")?"下の帯":a.closest(".hero")?"最初の画面":a.closest(".season")?"冬期講習の帯":a.closest(".last")?"一番下":"途中";
+    var kind=h.indexOf("tel:")===0?"電話":h.indexOf("lin.ee")>=0?"LINE":h.indexOf("index04")>=0?"体験申込":h.indexOf("instagram")>=0?"インスタ":h.indexOf("maps")>=0?"地図":null;
+    if(kind){clarity("event",kind);clarity("event",kind+"_"+where);}
+  });
+  document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){clarity("event","学年_"+b.textContent)})});
 })();
 </script>
 </body>
