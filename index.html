@@ -422,10 +422,10 @@ var Q={
 var FLOW={study:["trouble","self","style","freq"],eng:["eng","when"],care:["care"]};
 var body=document.getElementById("sdBody"),bar=document.getElementById("sdBar");
 var st;
-var LOG_URL="https://script.google.com/macros/s/AKfycbxVvBlALfJyCP5t1F1QiOder-nSW4lVO74cjuxKn4gdHLLKPRmePgR_uuPc3yUzz_A0/exec",SID=Math.random().toString(36).slice(2,10);
+var LOG_URL="https://script.google.com/macros/s/AKfycbw3ciuPv0u-UiuG4IwTEkFmZuxkgT4Do-ALiTNfvnXQ41dAcVhIq4PGP4OWgmBnC6XH/exec",SID=Math.random().toString(36).slice(2,10);
 function srcOf(){var q=new URLSearchParams(location.search);return q.get("utm_source")||(document.referrer?(function(){try{return new URL(document.referrer).hostname}catch(e){return ""}})():"direct")}
 function ev(n,res){if(window.clarity)clarity("event",n);
-  try{var f=new FormData();f.append("ev",n);f.append("grade",(st&&st.grade)||"");f.append("res",res||"");f.append("src",srcOf());f.append("sid",SID);
+  try{var f=new Blob([JSON.stringify({action:"lpShindan",ev:n,grade:(st&&st.grade)||"",res:res||"",src:srcOf(),sid:SID})],{type:"text/plain"});
    if(!(navigator.sendBeacon&&navigator.sendBeacon(LOG_URL,f)))fetch(LOG_URL,{method:"POST",body:f,mode:"no-cors",keepalive:true});}catch(e){}}
 function reset(){st={grade:null,steps:[],ans:[]};}
 function plan(){
