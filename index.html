@@ -499,7 +499,8 @@ body.querySelector(".sd-start").onclick=function(){start()};
     // LINE・体験申込（診断の結果のLINEも）は、記録を送ってから移る（すぐ移ると記録が漏れる。新しいタブで開く物はこのページが残るので止めない）
     if((h.indexOf("lin.ee")>=0||h.indexOf("line.me")>=0)&&!e.defaultPrevented&&e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&a.getAttribute("target")!=="_blank"){
       e.preventDefault();
-      try{clarity("upgrade","tap_"+(kind||"LINE"));}catch(x){}
+      // Clarity は約1秒ためてから送るので、ページを離れる合図（pagehide）を出してすぐ送らせる（試して0.02秒で送信を確認）
+      try{clarity("upgrade","tap_"+(kind||"LINE"));window.dispatchEvent(new Event("pagehide"));}catch(x){}
       setTimeout(function(){location.href=a.href;},300);
     }
   });
