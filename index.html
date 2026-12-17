@@ -496,6 +496,12 @@ body.querySelector(".sd-start").onclick=function(){start()};
     var where=a.closest(".fixbar")?"下の帯":a.closest(".hero")?"最初の画面":a.closest(".season")?"冬期講習の帯":a.closest(".last")?"一番下":"途中";
     var kind=a.matches(".btn-form,.f-form")?"体験申込":h.indexOf("tel:")===0?"電話":h.indexOf("lin.ee")>=0?"LINE":h.indexOf("instagram")>=0?"インスタ":h.indexOf("maps")>=0?"地図":null;
     if(kind){clarity("event",kind);clarity("event",kind+"_"+where);}
+    // LINE・体験申込（診断の結果のLINEも）は、記録を送ってから移る（すぐ移ると記録が漏れる。新しいタブで開く物はこのページが残るので止めない）
+    if((h.indexOf("lin.ee")>=0||h.indexOf("line.me")>=0)&&!e.defaultPrevented&&e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&a.getAttribute("target")!=="_blank"){
+      e.preventDefault();
+      try{clarity("upgrade","tap_"+(kind||"LINE"));}catch(x){}
+      setTimeout(function(){location.href=a.href;},300);
+    }
   });
   document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){clarity("event","学年_"+b.textContent)})});
 })();
